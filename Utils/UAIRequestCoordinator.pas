@@ -164,10 +164,15 @@ begin
   LProviderSetting := LSettings.GetProviderSetting(AProviderId);
   try
     Result.ModelId := LSettings.GetEffectiveModel(AProviderId);
+    // 0 means "provider default": Gemini omits the field, Claude uses its own default.
+    // Ollama keeps the shared limit, since its own default generation is unbounded.
+    // The shared limit is ChatGPT's own value, so other providers no longer inherit it.
     if LProviderSetting.MaxTokens > 0 then
       Result.MaxTokens := LProviderSetting.MaxTokens
+    else if SameText(AProviderId, ProviderOllama) then
+      Result.MaxTokens := LSettings.MaxToken
     else
-      Result.MaxTokens := LSettings.MaxToken;
+      Result.MaxTokens := 0;
 
     if LProviderSetting.Temperature >= 0 then
       Result.Temperature := LProviderSetting.Temperature
