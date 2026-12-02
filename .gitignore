@@ -17,3 +17,5 @@ desktop.ini
 *.dres
 *.rc
 *.txt
+# Python fixture caches
+__pycache__/

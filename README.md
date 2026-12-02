@@ -206,8 +206,7 @@ Depending on the provider, you can configure:
 - model
 - timeout
 - max tokens
-- temperature
-- top-p
+- temperature and top-p (not sent to Claude: Claude Sonnet 5 rejects non-default values and Claude 4.x rejects both together)
 - top-k
 - API version fields when required by the provider
 

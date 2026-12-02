@@ -388,6 +388,8 @@ function TSingletonSettingObj.GetProviderSetting(const AProviderId: string): TAI
 begin
   Result := TAIProviderSetting.Create;
   Result.ProviderId := AProviderId;
+  Result.ProxySetting.Assign(FProxySetting);
+  Result.TimeoutSeconds := FTimeOut;
 
   if SameText(AProviderId, ProviderGemini) then
   begin

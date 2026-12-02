@@ -64,7 +64,11 @@ type
     FTopP: Double;
     FTopK: Integer;
     FApiVersion: string;
+    FProxySetting: TProxySetting;
+    FTimeoutSeconds: Integer;
   public
+    constructor Create;
+    destructor Destroy; override;
     procedure Assign(const ASource: TAIProviderSetting);
     function Clone: TAIProviderSetting;
 
@@ -79,6 +83,8 @@ type
     property TopP: Double read FTopP write FTopP;
     property TopK: Integer read FTopK write FTopK;
     property ApiVersion: string read FApiVersion write FApiVersion;
+    property ProxySetting: TProxySetting read FProxySetting;
+    property TimeoutSeconds: Integer read FTimeoutSeconds write FTimeoutSeconds;
   end;
 
   TProviderRequest = class
@@ -210,6 +216,18 @@ begin
   Result.Assign(Self);
 end;
 
+constructor TAIProviderSetting.Create;
+begin
+  inherited Create;
+  FProxySetting := TProxySetting.Create;
+end;
+
+destructor TAIProviderSetting.Destroy;
+begin
+  FProxySetting.Free;
+  inherited;
+end;
+
 procedure TAIProviderSetting.Assign(const ASource: TAIProviderSetting);
 begin
   if not Assigned(ASource) then
@@ -226,6 +244,8 @@ begin
   FTopP := ASource.TopP;
   FTopK := ASource.TopK;
   FApiVersion := ASource.ApiVersion;
+  FProxySetting.Assign(ASource.ProxySetting);
+  FTimeoutSeconds := ASource.TimeoutSeconds;
 end;
 
 function TAIProviderSetting.Clone: TAIProviderSetting;

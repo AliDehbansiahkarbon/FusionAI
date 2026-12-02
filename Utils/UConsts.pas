@@ -20,8 +20,8 @@ const
   DefaultOllamaBaseURL = 'http://localhost:11434/api';
 
   DefaultChatGPTModel = 'gpt-4o-mini';
-  DefaultGeminiModel = 'gemini-2.0-flash';
-  DefaultClaudeModel = 'claude-3-5-sonnet-latest';
+  DefaultGeminiModel = 'gemini-3.8-flash';
+  DefaultClaudeModel = 'claude-sonnet-5-5';
   DefaultOllamaModel = 'llama3.2';
 
   AnthropicVersionHeader = '2023-06-01';
