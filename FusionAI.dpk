@@ -56,6 +56,7 @@ contains
   UHistory in 'Utils\UHistory.pas',
   UConsts in 'Utils\UConsts.pas',
   UAICommon in 'Utils\UAICommon.pas',
+  UAIProtocol in 'Utils\UAIProtocol.pas',
   UAIProviders in 'Utils\UAIProviders.pas',
   UAIRequestCoordinator in 'Utils\UAIRequestCoordinator.pas',
   UAIHistory in 'Utils\UAIHistory.pas',
